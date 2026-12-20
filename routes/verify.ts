@@ -167,7 +167,7 @@ async function checkPatternInFeedbackAndComplaints (
     throw new Error('Unable to retrieve complaint details. Please try again')
   })
 
-  await Promise.all([feedbackCheck, complaintCheck])
+  void Promise.all([feedbackCheck, complaintCheck])
 }
 
 export const databaseRelatedChallenges = () => (req: Request, res: Response, next: NextFunction) => {
