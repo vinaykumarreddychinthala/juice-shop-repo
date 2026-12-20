@@ -145,7 +145,7 @@ async function checkPatternInFeedbackAndComplaints (
   challenge: Challenge,
   fieldCriteria: any
 ): Promise<void> {
-  const feedbackCheck = FeedbackModel.findAndCountAll({
+  await FeedbackModel.findAndCountAll({
     where: { comment: fieldCriteria }
   }).then(({ count, rows }: { count: number, rows: any[] }) => {
     if (count > 0) {
@@ -156,7 +156,7 @@ async function checkPatternInFeedbackAndComplaints (
     throw new Error('Unable to retrieve feedback details. Please try again')
   })
 
-  const complaintCheck = ComplaintModel.findAndCountAll({
+  await ComplaintModel.findAndCountAll({
     where: { message: fieldCriteria }
   }).then(({ count, rows }: { count: number, rows: any[] }) => {
     if (count > 0) {
@@ -166,8 +166,6 @@ async function checkPatternInFeedbackAndComplaints (
   }).catch(() => {
     throw new Error('Unable to retrieve complaint details. Please try again')
   })
-
-  await Promise.all([feedbackCheck, complaintCheck])
 }
 
 export const databaseRelatedChallenges = () => (req: Request, res: Response, next: NextFunction) => {
