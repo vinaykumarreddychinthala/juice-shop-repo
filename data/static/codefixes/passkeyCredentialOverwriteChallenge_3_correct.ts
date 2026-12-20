@@ -41,7 +41,7 @@ export async function registerVerify (req: Request, res: Response) {
     return
   }
 
-  await PasskeyModel.create({ UserId: user.id, credentialID, publicKey, counter: credential.counter, transports, aaguid })
+  void PasskeyModel.create({ UserId: user.id, credentialID, publicKey, counter: credential.counter, transports, aaguid })
 
   res.json({ verified: true })
 }
