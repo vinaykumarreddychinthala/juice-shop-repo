@@ -6,7 +6,7 @@
 import config from 'config'
 
 const slugify = (name: string) => {
-  return name.toLowerCase().replace(/[^\w]+/g, '-').replace(/^-+|-+$/g, '')
+  return name.toLowerCase().replace(/[^\w-]+/g, '-').replace(/^-+|-+$/g, '')
 }
 
 export const customizeTerraformContent = (content: string) => {
