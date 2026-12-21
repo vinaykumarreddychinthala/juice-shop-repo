@@ -175,7 +175,7 @@ export const checkIfDomainReachable = async (domain: string) => {
 }
 
 export const checkIfPortIsAvailable = async (port: number | string) => {
-  const portNumber = parseInt(port.toString())
+  const portNumber = Number.parseInt(port.toString())
   const isOpen = await new Promise<boolean>((resolve) => {
     const socket = new net.Socket()
     const done = (open: boolean) => {
