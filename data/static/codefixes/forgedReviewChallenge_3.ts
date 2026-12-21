@@ -9,6 +9,8 @@ export function updateProductReviews () {
         res.json(result)
       }, (err: unknown) => {
         res.status(500).json(err)
+      }).catch((err: unknown) => {
+        next(err)
       })
   }
 }
