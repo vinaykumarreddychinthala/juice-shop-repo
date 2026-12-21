@@ -70,7 +70,7 @@ export class WalletWeb3Component implements OnInit {
       })
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const txConfirmation = await transaction.wait()
-      this.getUserEthBalance()
+      void this.getUserEthBalance()
     } catch (error) {
       this.errorMessage = error.message
     }
@@ -88,7 +88,7 @@ export class WalletWeb3Component implements OnInit {
       )
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const txConfirmation = await transaction.wait()
-      this.getUserEthBalance()
+      void this.getUserEthBalance()
     } catch (error) {
       this.errorMessage = error.message
     }
