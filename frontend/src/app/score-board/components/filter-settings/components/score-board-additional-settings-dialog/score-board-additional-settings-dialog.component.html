@@ -9,7 +9,9 @@
         <button mat-flat-button color="primary" (click)="localBackupService.save()"><mat-icon>save_alt</mat-icon><span class="tooltip">{{"BTN_SAVE_BACKUP" | translate}}</span></button>
       </div>
       <div class="setting">
+        <label for="restoreBackupFile" class="sr-only">{{"RESTORE_BACKUP_TOOLTIP" | translate }}</label>
         <input type="file"
+          id="restoreBackupFile"
           #restoreBackupFile
           (change)="localBackupService.restore($event.target.files.item(0))"
           style="display:none;" />
