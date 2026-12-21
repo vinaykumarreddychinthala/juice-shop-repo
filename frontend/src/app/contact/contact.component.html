@@ -35,8 +35,8 @@
         </mat-form-field>
 
         <div class="rating-container">
-          <label class="rating-label" translate>LABEL_RATING</label>
-          <mat-slider id="rating" min="1" max="5" step="1" showTickMarks discrete [displayWith]="formatRating" aria-label="Slider for selecting the star rating">
+          <label id="rating-label" class="rating-label" translate>LABEL_RATING</label>
+          <mat-slider id="rating" min="1" max="5" step="1" showTickMarks discrete [displayWith]="formatRating" aria-labelledby="rating-label">
             <input matSliderThumb [(ngModel)]="rating" [ngModelOptions]="{ standalone: true }" />
           </mat-slider>
         </div>
