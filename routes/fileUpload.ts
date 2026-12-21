@@ -70,7 +70,7 @@ function checkFileType ({ file }: Request, res: Response, next: NextFunction) {
 
 async function handleXmlUpload ({ file }: Request, res: Response, next: NextFunction) {
   if (!(file?.originalname?.toLowerCase().endsWith('.xml') ?? false)) {
-    next()
+    void Promise.resolve(next())
     return
   }
   challengeUtils.solveIf(challenges.deprecatedInterfaceChallenge, () => { return true })
@@ -102,7 +102,7 @@ async function handleXmlUpload ({ file }: Request, res: Response, next: NextFunc
 
 function handleYamlUpload ({ file }: Request, res: Response, next: NextFunction) {
   if (!((file?.originalname?.toLowerCase().endsWith('.yml') ?? false) || (file?.originalname?.toLowerCase().endsWith('.yaml') ?? false))) {
-    res.status(204).end()
+    void res.status(204).end()
     return
   }
   challengeUtils.solveIf(challenges.deprecatedInterfaceChallenge, () => { return true })
