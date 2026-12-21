@@ -61,7 +61,7 @@ function parseValue (value) {
     return null;
   }
   return {
-    number: parseFloat(match[1]),
+    number: Number.parseFloat(match[1]),
     unit: match[2]
   };
 }
