@@ -287,7 +287,7 @@ export class FaucetComponent implements OnInit {
           this.nftMintText = translatedString
         })
         setTimeout(() => {
-          this.keysService.verifyNFTWallet(this.metamaskAddress).subscribe({
+          void this.keysService.verifyNFTWallet(this.metamaskAddress).subscribe({
             next:
             (response) => {
               if (response.success) {
