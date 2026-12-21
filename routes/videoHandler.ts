@@ -23,8 +23,8 @@ export const getVideo = () => {
     const range = req.headers.range
     if (range) {
       const parts = range.replace(/bytes=/, '').split('-')
-      const start = parseInt(parts[0], 10)
-      const end = parts[1] ? parseInt(parts[1], 10) : fileSize - 1
+      const start = Number.parseInt(parts[0], 10)
+      const end = parts[1] ? Number.parseInt(parts[1], 10) : fileSize - 1
       const chunksize = (end - start) + 1
       const file = fs.createReadStream(path, { start, end })
       const head = {
