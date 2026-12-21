@@ -57,7 +57,7 @@ function getCodeChallengesFromFile (file: FileMatch) {
 }
 
 export function getCodingChallengeFromFileContent (source: string, challengeKey: string) {
-  const snippets = source.match(`[/#]{0,2} vuln-code-snippet start.*${challengeKey}([^])*vuln-code-snippet end.*${challengeKey}`)
+  const snippets = source.match(new RegExp(`[/#]{0,2} vuln-code-snippet start[^\r\n]*${challengeKey}[^]*?vuln-code-snippet end[^\r\n]*${challengeKey}`))
   if (snippets == null) {
     throw new BrokenBoundary('Broken code snippet boundaries for: ' + challengeKey)
   }
