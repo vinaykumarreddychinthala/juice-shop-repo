@@ -33,7 +33,7 @@ export const readFixes = (key: string) => {
       const number = metadata[1]
       fixes.push(fix)
       if (metadata.length === 3) {
-        correct = parseInt(number, 10)
+        correct = Number.parseInt(number, 10)
         correct--
       }
     }
