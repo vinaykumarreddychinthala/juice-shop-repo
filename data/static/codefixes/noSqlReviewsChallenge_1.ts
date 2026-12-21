@@ -7,7 +7,7 @@ export function updateProductReviews () {
       return
     }
 
-    db.reviewsCollection.update(
+    void db.reviewsCollection.update(
       { _id: req.body.id },
       { $set: { message: req.body.message } }
     ).then(
