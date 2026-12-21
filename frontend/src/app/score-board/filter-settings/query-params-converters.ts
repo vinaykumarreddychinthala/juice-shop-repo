@@ -11,7 +11,7 @@ export function fromQueryParams (queryParams: Readonly<Params>): FilterSetting {
     filterSetting.difficulties = queryParams.difficulties
       .split(',')
       .map((difficulty) => parseInt(difficulty, 10))
-      .filter((difficulty) => !isNaN(difficulty))
+      .filter((difficulty) => !Number.isNaN(difficulty))
   }
   if (queryParams.tags) {
     filterSetting.tags = queryParams.tags.split(',')
