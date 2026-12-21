@@ -54,6 +54,7 @@
           </mat-cell>
           <mat-footer-cell *matFooterCellDef>
             <table class="mat-table">
+              <th hidden></th>
               <tr class="mat-row">
                 <td translate>ITEMS</td>
               </tr>
@@ -74,6 +75,7 @@
           <mat-cell *matCellDef="let element" class="price-align">{{ (element.total).toFixed(2) }}&curren;</mat-cell>
           <mat-footer-cell *matFooterCellDef>
             <table class="price-align">
+              <th hidden></th>
               <tr class="mat-row">
                 <td>{{ orderDetails.itemTotal?.toFixed(2) }}&curren;</td>
               </tr>
