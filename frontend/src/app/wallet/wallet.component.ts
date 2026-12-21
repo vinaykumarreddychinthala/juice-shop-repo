@@ -33,7 +33,7 @@ export class WalletComponent implements OnInit {
   ngOnInit (): void {
     this.walletService.get().subscribe({
       next: (balance) => {
-        this.balance = parseFloat(balance).toFixed(2)
+        this.balance = Number.parseFloat(balance).toFixed(2)
       },
       error: (err) => {
         console.log(err)
