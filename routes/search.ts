@@ -59,6 +59,8 @@ export function searchProducts () {
                 challengeUtils.solve(challenges.dbSchemaChallenge)
               }
             }
+          }).catch((err: unknown) => {
+            next(err)
           })
         } // vuln-code-snippet hide-end
         for (let i = 0; i < products.length; i++) {
