@@ -62,7 +62,7 @@ export function waitForInputToHaveValue (inputSelector: string, value: string, o
   }
 }
 
-export function waitForInputToNotHaveValue (inputSelector: string, value: string, options = { ignoreCase: true }) {
+export function waitForInputToNotHaveValue (inputSelector: string, value: string, options: any = { ignoreCase: true }) {
   return async () => {
     const inputElement: HTMLInputElement = document.querySelector(
       inputSelector
@@ -79,7 +79,7 @@ export function waitForInputToNotHaveValue (inputSelector: string, value: string
   }
 }
 
-export function waitForInputToNotHaveValueAndNotBeEmpty (inputSelector: string, value: string, options = { ignoreCase: true }) {
+export function waitForInputToNotHaveValueAndNotBeEmpty (inputSelector: string, value: string, options: any = { ignoreCase: true }) {
   return async () => {
     const inputElement: HTMLInputElement = document.querySelector(
       inputSelector
