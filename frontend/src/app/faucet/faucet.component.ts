@@ -68,7 +68,9 @@ export class FaucetComponent implements OnInit {
     this.handleAuth()
     this.checkNftMinted()
     this.nftMintListener()
-    window.ethereum.on('chainChanged', this.handleChainChanged.bind(this))
+    if (window.ethereum) {
+      window.ethereum.on('chainChanged', this.handleChainChanged.bind(this))
+    }
   }
 
   nftMintListener () {
