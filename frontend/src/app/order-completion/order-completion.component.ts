@@ -51,8 +51,8 @@ export class OrderCompletionComponent implements OnInit {
         this.orderId = paramMap.get('id')
         this.trackOrderService.find(this.orderId).subscribe({
           next: (results) => {
-            this.promotionalDiscount = results.data[0].promotionalAmount ? parseFloat(results.data[0].promotionalAmount) : 0
-            this.deliveryPrice = results.data[0].deliveryPrice ? parseFloat(results.data[0].deliveryPrice) : 0
+            this.promotionalDiscount = results.data[0].promotionalAmount ? Number.parseFloat(results.data[0].promotionalAmount) : 0
+            this.deliveryPrice = results.data[0].deliveryPrice ? Number.parseFloat(results.data[0].deliveryPrice) : 0
             this.orderDetails.addressId = results.data[0].addressId
             this.orderDetails.paymentId = results.data[0].paymentId
             this.orderDetails.totalPrice = results.data[0].totalPrice
