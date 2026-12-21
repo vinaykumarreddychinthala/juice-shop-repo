@@ -50,7 +50,7 @@ export class WalletWeb3Component implements OnInit {
   errorMessage = ''
   metamaskAddress = ''
   ngOnInit (): void {
-    this.handleAuth()
+    void this.handleAuth()
     window.ethereum.on('chainChanged', this.handleChainChanged.bind(this))
   }
 
