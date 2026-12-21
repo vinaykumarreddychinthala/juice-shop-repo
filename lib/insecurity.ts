@@ -109,7 +109,7 @@ export const discountFromCoupon = (coupon?: string) => {
     const validity = parts[0]
     if (utils.toMMMYY(new Date()) === validity) {
       const discount = parts[1]
-      return parseInt(discount)
+      return Number.parseInt(discount)
     }
   }
 }
