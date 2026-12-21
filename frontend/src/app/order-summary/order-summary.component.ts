@@ -67,7 +67,7 @@ export class OrderSummaryComponent implements OnInit {
 
   getMessage (total) {
     this.itemTotal = total[0]
-    this.promotionalDiscount = sessionStorage.getItem('couponDiscount') ? (parseFloat(sessionStorage.getItem('couponDiscount')) / 100) * this.itemTotal : 0
+    this.promotionalDiscount = sessionStorage.getItem('couponDiscount') ? (Number.parseFloat(sessionStorage.getItem('couponDiscount')) / 100) * this.itemTotal : 0
     this.bonus = total[1]
   }
 
