@@ -27,7 +27,7 @@ export function restoreProgress () {
     } else if (ids.length > 0) {
       for (const challenge of Object.values(challenges)) {
         if (ids.includes(challenge.id)) {
-          challengeUtils.solve(challenge, true)
+          void challengeUtils.solve(challenge, true)
         }
       }
       res.json({ data: ids.length + ' solved challenges have been restored.' })
