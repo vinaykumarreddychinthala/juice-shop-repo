@@ -233,7 +233,7 @@ function changeProductChallenge (osaft: Product) {
 }
 
 function feedbackChallenge () {
-  FeedbackModel.findAndCountAll({ where: { rating: 5 } }).then(({ count }: { count: number }) => {
+  void FeedbackModel.findAndCountAll({ where: { rating: 5 } }).then(({ count }: { count: number }) => {
     if (count === 0) {
       challengeUtils.solve(challenges.feedbackChallenge)
     }
