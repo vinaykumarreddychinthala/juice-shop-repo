@@ -64,7 +64,7 @@ export class ChallengeCardComponent {
     if (codeElement) {
       const text = codeElement.innerText
       if (navigator.clipboard) {
-        navigator.clipboard.writeText(text).then(() => {
+        void navigator.clipboard.writeText(text).then(() => {
           this.snackBarHelperService.open('COPY_SUCCESS', 'confirmBar')
         })
       }
