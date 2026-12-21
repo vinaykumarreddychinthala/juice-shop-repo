@@ -139,7 +139,7 @@ export class WalletWeb3Component implements OnInit {
         chain: provider.chain.id,
         network: 'evm'
       }
-      await ethereum.request({
+      void ethereum.request({
         method: 'wallet_addEthereumChain',
         params: [
           {
