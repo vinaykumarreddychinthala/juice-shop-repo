@@ -23,7 +23,7 @@ export function restoreProgress () {
     const ids = hashids.decode(continueCode)
     if (challengeUtils.notSolved(challenges.continueCodeChallenge) && ids.includes(999)) {
       challengeUtils.solve(challenges.continueCodeChallenge)
-      res.end()
+      void res.end()
     } else if (ids.length > 0) {
       for (const challenge of Object.values(challenges)) {
         if (ids.includes(challenge.id)) {
