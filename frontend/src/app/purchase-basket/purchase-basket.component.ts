@@ -79,7 +79,7 @@ export class PurchaseBasketComponent implements OnInit {
       return
     }
 
-    this.basketService.find(parseInt(sessionStorage.getItem('bid'), 10)).subscribe({
+    this.basketService.find(Number.parseInt(sessionStorage.getItem('bid')!, 10)).subscribe({
       next: (basket) => {
         if (this.isDeluxe()) {
           basket.Products.forEach(product => {
