@@ -237,8 +237,8 @@ export class FaucetComponent implements OnInit {
       await tx.wait()
 
       console.log('BEE tokens extracted successfully')
-      this.fetchBeeBalance()
-      this.fetchMyBeeBalance()
+      void this.fetchBeeBalance()
+      void this.fetchMyBeeBalance()
     } catch (error) {
       console.error('Error extracting BEEs:', error.message)
       this.errorMessage = error.message
