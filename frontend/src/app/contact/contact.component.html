@@ -48,10 +48,10 @@
           <label class="captcha-note">?</label>
     </div>
     <mat-form-field appearance="outline" color="tertiary">
-      <mat-label translate>LABEL_RESULT</mat-label>
+      <mat-label translate id="captchaLabel">LABEL_RESULT</mat-label>
       <input id="captchaControl" ngDefaultControl [formControl]="captchaControl" matInput type="text"
         placeholder="{{ 'MANDATORY_CAPTCHA' | translate}}"
-        aria-label="Field for the result of the CAPTCHA code" pattern="-?[\d]*">
+        aria-labelledby="captchaLabel" pattern="-?[\d]*">
         @if (captchaControl.invalid && captchaControl.errors.required) {
           <mat-error translate>MANDATORY_CAPTCHA
           </mat-error>
