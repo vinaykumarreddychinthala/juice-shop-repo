@@ -73,7 +73,7 @@ export class ChallengeSolvedNotificationComponent implements OnInit {
             if (!data.hidden) {
               import('../../confetti').then(module => {
                 module.shootConfetti()
-              })
+              }).catch(() => {})
             }
           }
           this.io.socket().emit('notification received', data.flag)
