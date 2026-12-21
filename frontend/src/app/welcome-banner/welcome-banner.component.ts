@@ -57,7 +57,7 @@ export class WelcomeBannerComponent implements OnInit {
   }
 
   protected launchHackingInstructor (challengeName: string) {
-    import('../../hacking-instructor').then(module => {
+    void import('../../hacking-instructor').then(module => {
       module.startHackingInstructorFor(challengeName)
     })
   }
