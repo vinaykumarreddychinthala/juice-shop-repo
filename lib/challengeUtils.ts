@@ -56,7 +56,7 @@ export const sendNotification = function (challenge: ChallengeModel, isRestore: 
 
   let hasCodingChallenge = false
   if (fullChallenge) {
-    hasCodingChallenge = Boolean(fullChallenge.hasCodingChallenge) ?? false
+    hasCodingChallenge = Boolean(fullChallenge.hasCodingChallenge)
   }
 
   const notification = {
