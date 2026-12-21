@@ -126,10 +126,63 @@ resource "aws_lb" "juice_shop" {
   security_groups    = [aws_security_group.alb.id]
   subnets            = aws_subnet.public[*].id
 
+  access_logs {
+    bucket  = aws_s3_bucket.lb_logs.bucket
+    prefix  = "alb"
+    enabled = true
+  }
+
   tags = {
     Project     = var.project_name
     Environment = var.environment
   }
+}
+
+resource "aws_s3_bucket" "lb_logs" {
+  bucket        = "${var.project_name}-alb-logs-${data.aws_caller_identity.current.account_id}"
+  force_destroy = true
+}
+
+resource "aws_s3_bucket_ownership_controls" "lb_logs" {
+  bucket = aws_s3_bucket.lb_logs.id
+  rule {
+    object_ownership = "BucketOwnerPreferred"
+  }
+}
+
+resource "aws_s3_bucket_acl" "lb_logs" {
+  depends_on = [aws_s3_bucket_ownership_controls.lb_logs]
+
+  bucket = aws_s3_bucket.lb_logs.id
+  acl    = "log-delivery-write"
+}
+
+resource "aws_s3_bucket_policy" "lb_logs" {
+  bucket = aws_s3_bucket.lb_logs.id
+  policy = data.aws_iam_policy_document.lb_logs.json
+}
+
+data "aws_elb_service_account" "main" {}
+
+data "aws_iam_policy_document" "lb_logs" {
+  statement {
+    principals {
+      type        = "AWS"
+      identifiers = [data.aws_elb_service_account.main.arn]
+    }
+
+    actions = [
+      "s3:PutObject"
+    ]
+
+    resources = [
+      "${aws_s3_bucket.lb_logs.arn}/prefix/AWSLogs/${data.aws_caller_identity.current.account_id}/*"
+    ]
+  }
+}
+
+locals {
+  aws_account_id = data.aws_caller_identity.current.account_id
 }
 
 resource "aws_lb_target_group" "juice_shop" {
