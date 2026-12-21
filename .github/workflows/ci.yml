@@ -243,7 +243,7 @@ jobs:
         run: |
           npm install --global npm@${{ env.NPM_VERSION }}
       - name: "Install application"
-        run: npm ci
+        run: npm ci --ignore-scripts
       - name: "Execute end-to-end tests"
         uses: cypress-io/github-action@c541a95ea92d9239347a2355f2e895cd4b3f8060 #v7.4.6
         with:
