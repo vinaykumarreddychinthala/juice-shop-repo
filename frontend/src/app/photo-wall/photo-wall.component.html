@@ -77,7 +77,8 @@
               <div>
                 <button mat-stroked-button type="button" (click)="filePicker.click()">{{'LABEL_PICK_IMAGE' | translate}}
                 </button>
-                <input type="file" name='file' #filePicker (change)="onImagePicked($event)">
+                <input id="filePickerInput" type="file" name='file' #filePicker (change)="onImagePicked($event)">
+                <label for="filePickerInput" class="sr-only">LABEL_PICK_IMAGE</label>
               </div>
               @if (imagePreview !== '' && imagePreview && form.get('image').valid) {
                 <div class="image-preview">
