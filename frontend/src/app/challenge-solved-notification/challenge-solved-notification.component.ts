@@ -154,7 +154,7 @@ export class ChallengeSolvedNotificationComponent implements OnInit {
 
   copyToClipboard (text: string) {
     if (navigator.clipboard) {
-      navigator.clipboard.writeText(text).then(() => {
+      void navigator.clipboard.writeText(text).then(() => {
         this.snackBarHelperService.open('COPY_SUCCESS', 'confirmBar')
       })
     }
