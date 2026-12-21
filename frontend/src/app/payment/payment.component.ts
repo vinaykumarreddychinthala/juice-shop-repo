@@ -99,7 +99,7 @@ export class PaymentComponent implements OnInit {
     this.walletService.get().subscribe({
       next: (balance) => {
         this.walletBalance = balance
-        this.walletBalanceStr = parseFloat(balance).toFixed(2)
+        this.walletBalanceStr = Number.parseFloat(balance).toFixed(2)
       },
       error: (err) => { console.log(err) }
     })
