@@ -19,8 +19,7 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
       - name: "Install current dependencies without lockfiles"
         run: |
-          npm install --global npm@${{ env.NPM_VERSION }}
-          npm install --package-lock=false
+          npm ci --package-lock=false
       - name: "Run frontend and server unit tests"
         run: |
           npm run test:frontend
