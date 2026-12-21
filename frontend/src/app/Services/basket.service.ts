@@ -71,7 +71,7 @@ export class BasketService {
 
   updateNumberOfCartItems () {
     if (localStorage.getItem('token')) {
-      this.find(parseInt(sessionStorage.getItem('bid'), 10)).subscribe({
+      this.find(Number.parseInt(sessionStorage.getItem('bid'), 10)).subscribe({
         next: (basket) => {
           this.itemTotal.next(basket.Products.reduce((itemTotal, product) => itemTotal + product.BasketItem.quantity, 0))
         },
