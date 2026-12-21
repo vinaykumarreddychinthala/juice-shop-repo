@@ -118,7 +118,7 @@ function handleYamlUpload ({ file }: Request, res: Response, next: NextFunction)
       const errorMessage = err instanceof Error ? err.message : String(err)
       if (errorMessage.includes('Invalid string length') || errorMessage.includes('Script execution timed out')) {
         if (challengeUtils.notSolved(challenges.yamlBombChallenge)) {
-          challengeUtils.solve(challenges.yamlBombChallenge)
+          void challengeUtils.solve(challenges.yamlBombChallenge)
         }
         res.status(503)
         next(new Error('Sorry, we are temporarily not available! Please try again later.'))
