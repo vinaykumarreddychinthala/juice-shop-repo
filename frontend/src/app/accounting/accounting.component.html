@@ -83,7 +83,7 @@
             <mat-header-cell *matHeaderCellDef translate="LABEL_PRICE"></mat-header-cell>
             <mat-cell *matCellDef="let element">
               <mat-form-field class="input-field">
-                <input #price matInput type="number" value="{{ element.price }}">
+                <input id="price-input-{{element.id}}" #price matInput type="number" value="{{ element.price }}">
                 <button mat-icon-button (click)="modifyPrice(element.id, price.value)" matSuffix><i
                     class="fas fa-check"></i>
                 </button>
@@ -95,7 +95,7 @@
             <mat-header-cell *matHeaderCellDef translate="LABEL_QUANTITY"></mat-header-cell>
             <mat-cell *matCellDef="let element">
               <mat-form-field class="input-field">
-                <input #quanitity matInput type="number" value="{{ quantityMap[element.id].quantity }}">
+                <input id="quantity-input-{{element.id}}" #quanitity matInput type="number" value="{{ quantityMap[element.id].quantity }}">
                 <button mat-icon-button (click)="modifyQuantity(quantityMap[element.id].id, quanitity.value)" matSuffix>
                   <i class="fas fa-check"></i>
                 </button>
