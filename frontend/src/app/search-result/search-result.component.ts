@@ -199,7 +199,7 @@ export class SearchResultComponent implements OnDestroy, AfterViewInit {
 
   startHackingInstructor (challengeName: string) {
     console.log(`Starting instructions for challenge "${challengeName}"`)
-    import('../../hacking-instructor').then(module => {
+    void import('../../hacking-instructor').then(module => {
       module.startHackingInstructorFor(challengeName)
     })
   }
