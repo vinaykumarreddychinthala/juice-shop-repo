@@ -50,7 +50,9 @@ export class WalletWeb3Component implements OnInit {
   errorMessage = ''
   metamaskAddress = ''
   ngOnInit (): void {
-    this.handleAuth()
+    this.handleAuth().catch((err) => {
+      this.errorMessage = err.message
+    })
     window.ethereum.on('chainChanged', this.handleChainChanged.bind(this))
   }
 
@@ -70,7 +72,9 @@ export class WalletWeb3Component implements OnInit {
       })
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const txConfirmation = await transaction.wait()
-      this.getUserEthBalance()
+      this.getUserEthBalance().catch((err) => {
+        this.errorMessage = err.message
+      })
     } catch (error) {
       this.errorMessage = error.message
     }
@@ -88,7 +92,9 @@ export class WalletWeb3Component implements OnInit {
       )
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const txConfirmation = await transaction.wait()
-      this.getUserEthBalance()
+      this.getUserEthBalance().catch((err) => {
+        this.errorMessage = err.message
+      })
     } catch (error) {
       this.errorMessage = error.message
     }
