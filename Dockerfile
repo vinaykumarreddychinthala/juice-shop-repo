@@ -4,7 +4,7 @@ WORKDIR /juice-shop
 ARG NPM_VERSION=11.19.1
 RUN npm install -g npm@${NPM_VERSION}
 RUN npm install -g typescript@^6.0.3
-RUN npm ci --omit=dev
+RUN npm ci --omit=dev --ignore-scripts
 RUN rm -rf frontend/node_modules
 RUN rm -rf frontend/.angular
 RUN rm -rf frontend/src/assets
