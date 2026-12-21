@@ -36,7 +36,7 @@ export const shootConfetti = () => {
         particleCount: 225
     })
 
-    timeout(6000).then(() => {
+    void timeout(6000).then(() => {
         canvas.remove()
     })
 }
