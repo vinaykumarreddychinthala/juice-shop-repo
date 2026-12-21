@@ -88,7 +88,7 @@ export class ChangePasswordComponent {
     if (
       localStorage.getItem('email')?.match(/support@.*/) &&
       !newPassword.match(
-        /(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{12,30}/
+        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{12,30}$/
       )
     ) {
       console.error(
