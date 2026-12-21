@@ -54,17 +54,17 @@
           </mat-cell>
           <mat-footer-cell *matFooterCellDef>
             <table class="mat-table">
-              <tr class="mat-row">
-                <td translate>ITEMS</td>
+              <tr>
+                <th translate>ITEMS</th>
               </tr>
-              <tr class="mat-row">
-                <td translate>DELIVERY</td>
+              <tr>
+                <th translate>DELIVERY</th>
               </tr>
-              <tr class="mat-row">
-                <td translate>PROMOTION</td>
+              <tr>
+                <th translate>PROMOTION</th>
               </tr>
-              <tr class="mat-row total-row">
-                <td translate>LABEL_TOTAL_PRICE</td>
+              <tr class="total-row">
+                <th translate>LABEL_TOTAL_PRICE</th>
               </tr>
             </table>
           </mat-footer-cell>
@@ -74,17 +74,17 @@
           <mat-cell *matCellDef="let element" class="price-align">{{ (element.total).toFixed(2) }}&curren;</mat-cell>
           <mat-footer-cell *matFooterCellDef>
             <table class="price-align">
-              <tr class="mat-row">
-                <td>{{ orderDetails.itemTotal?.toFixed(2) }}&curren;</td>
+              <tr>
+                <th>{{ orderDetails.itemTotal?.toFixed(2) }}&curren;</th>
               </tr>
-              <tr class="mat-row">
-                <td>{{ deliveryPrice.toFixed(2) }}&curren;</td>
+              <tr>
+                <th>{{ deliveryPrice.toFixed(2) }}&curren;</th>
               </tr>
-              <tr class="mat-row">
-                <td>{{ promotionalDiscount.toFixed(2) }}&curren;</td>
+              <tr>
+                <th>{{ promotionalDiscount.toFixed(2) }}&curren;</th>
               </tr>
-              <tr class="mat-row total-row">
-                <td>{{ orderDetails.totalPrice?.toFixed(2) }}&curren;</td>
+              <tr class="total-row">
+                <th>{{ orderDetails.totalPrice?.toFixed(2) }}&curren;</th>
               </tr>
             </table>
           </mat-footer-cell>
