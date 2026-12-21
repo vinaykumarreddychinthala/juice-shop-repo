@@ -57,7 +57,7 @@ function getCodeChallengesFromFile (file: FileMatch) {
 }
 
 export function getCodingChallengeFromFileContent (source: string, challengeKey: string) {
-  const snippets = source.match(`[/#]{0,2} vuln-code-snippet start.*${challengeKey}([^])*vuln-code-snippet end.*${challengeKey}`)
+  const snippets = source.match(new RegExp(`[/#]{0,2} vuln-code-snippet start.*${challengeKey}(?:[\\s\\S]*?)vuln-code-snippet end.*${challengeKey}`))
   if (snippets == null) {
     throw new BrokenBoundary('Broken code snippet boundaries for: ' + challengeKey)
   }
@@ -65,7 +65,7 @@ export function getCodingChallengeFromFileContent (source: string, challengeKey:
   snippet = snippet.replace(/\s?[/#]{0,2} vuln-code-snippet start.*[\r\n]{0,2}/g, '')
   snippet = snippet.replace(/\s?[/#]{0,2} vuln-code-snippet end.*/g, '')
   snippet = snippet.replace(/.*[/#]{0,2} vuln-code-snippet hide-line[\r\n]{0,2}/g, '')
-  snippet = snippet.replace(/.*[/#]{0,2} vuln-code-snippet hide-start([^])*[/#]{0,2} vuln-code-snippet hide-end[\r\n]{0,2}/g, '')
+  snippet = snippet.replace(/\s?[/#]{0,2} vuln-code-snippet hide-start([\s\S]*?)[/#]{0,2} vuln-code-snippet hide-end[\r\n]{0,2}/g, '')
   snippet = snippet.trim()
 
   let lines = snippet.split('\r\n')
