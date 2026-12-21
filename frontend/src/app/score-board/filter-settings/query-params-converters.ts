@@ -10,7 +10,7 @@ export function fromQueryParams (queryParams: Readonly<Params>): FilterSetting {
   if (queryParams.difficulties) {
     filterSetting.difficulties = queryParams.difficulties
       .split(',')
-      .map((difficulty) => parseInt(difficulty, 10))
+      .map((difficulty) => Number.parseInt(difficulty, 10))
       .filter((difficulty) => !isNaN(difficulty))
   }
   if (queryParams.tags) {
