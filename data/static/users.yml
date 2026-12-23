@@ -147,8 +147,8 @@
 -
   email: wurstbrot
   username: wurstbrot
-  password: 'EinBelegtesBrotMitSchinkenSCHINKEN!'
-  totpSecret: IFTXE3SPOEYVURT2MRYGI52TKJ4HC3KH
+  password: 'wurstbrot'
+  totpSecret: undefined
   key: timo
   role: 'admin'
   securityQuestion:
