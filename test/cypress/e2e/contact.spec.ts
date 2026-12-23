@@ -216,6 +216,7 @@ describe('/#/contact', () => {
         }
       })
       cy.expectChallengeSolved({ challenge: 'CAPTCHA Bypass' })
+      cy.get('.confirmation').should('not.be.empty')
     })
   })
 
