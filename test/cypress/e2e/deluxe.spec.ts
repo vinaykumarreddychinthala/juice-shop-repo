@@ -11,6 +11,7 @@ describe('/#/deluxe-membership', () => {
       })
 
       cy.expectChallengeSolved({ challenge: 'Cross-Site Imaging' })
+      cy.get('.confirmation').should('be.visible')
     })
   })
 
