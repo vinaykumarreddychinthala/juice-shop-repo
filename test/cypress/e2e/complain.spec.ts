@@ -53,6 +53,7 @@ describe('/#/complain', () => {
       cy.get('#complaintMessage').type('XML all the way!')
       cy.get('#file').selectFile('test/files/deprecatedTypeForServer.xml')
       cy.get('#submitButton').click()
+      cy.get('.confirmation').should('be.visible')
       cy.expectChallengeSolved({ challenge: 'Deprecated Interface' })
     })
   })
