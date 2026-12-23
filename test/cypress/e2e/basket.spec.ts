@@ -128,6 +128,7 @@ describe('/#/basket', () => {
           if (response.status === 201) {
             console.log('Success')
           }
+          expect(response.status).to.eq(201)
         })
       })
 
