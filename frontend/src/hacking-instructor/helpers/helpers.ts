@@ -31,13 +31,13 @@ export async function sleep (timeInMs: number): Promise<void> {
   })
 }
 
-export function waitForInputToHaveValue (inputSelector: string, value: string, options: any = { ignoreCase: true, replacement: [] }) {
+export function waitForInputToHaveValue (inputSelector: string, value: string, options?: { ignoreCase?: boolean; replacement?: [string, string] }): Promise<void> {
   return async () => {
     const inputElement: HTMLInputElement = document.querySelector(
       inputSelector
     )
 
-    if (options.replacement?.length === 2) {
+    if (options?.replacement?.length === 2) {
       if (!config) {
         const res = await fetch('/rest/admin/application-configuration')
         const json = await res.json()
@@ -52,9 +52,9 @@ export function waitForInputToHaveValue (inputSelector: string, value: string, o
     }
 
     while (true) {
-      if (options.ignoreCase && inputElement.value.toLowerCase() === value.toLowerCase()) {
+      if (options?.ignoreCase && inputElement.value.toLowerCase() === value.toLowerCase()) {
         break
-      } else if (!options.ignoreCase && inputElement.value === value) {
+      } else if (!options?.ignoreCase && inputElement.value === value) {
         break
       }
       await sleep(100)
@@ -62,16 +62,16 @@ export function waitForInputToHaveValue (inputSelector: string, value: string, o
   }
 }
 
-export function waitForInputToNotHaveValue (inputSelector: string, value: string, options = { ignoreCase: true }) {
+export function waitForInputToNotHaveValue (inputSelector: string, value: string, options?: { ignoreCase?: boolean }): Promise<void> {
   return async () => {
     const inputElement: HTMLInputElement = document.querySelector(
       inputSelector
     )
 
     while (true) {
-      if (options.ignoreCase && inputElement.value.toLowerCase() !== value.toLowerCase()) {
+      if (options?.ignoreCase && inputElement.value.toLowerCase() !== value.toLowerCase()) {
         break
-      } else if (!options.ignoreCase && inputElement.value !== value) {
+      } else if (!options?.ignoreCase && inputElement.value !== value) {
         break
       }
       await sleep(100)
@@ -79,7 +79,7 @@ export function waitForInputToNotHaveValue (inputSelector: string, value: string
   }
 }
 
-export function waitForInputToNotHaveValueAndNotBeEmpty (inputSelector: string, value: string, options = { ignoreCase: true }) {
+export function waitForInputToNotHaveValueAndNotBeEmpty (inputSelector: string, value: string, options?: { ignoreCase?: boolean }): Promise<void> {
   return async () => {
     const inputElement: HTMLInputElement = document.querySelector(
       inputSelector
@@ -87,9 +87,9 @@ export function waitForInputToNotHaveValueAndNotBeEmpty (inputSelector: string, 
 
     while (true) {
       if (inputElement.value !== '') {
-        if (options.ignoreCase && inputElement.value.toLowerCase() !== value.toLowerCase()) {
+        if (options?.ignoreCase && inputElement.value.toLowerCase() !== value.toLowerCase()) {
           break
-        } else if (!options.ignoreCase && inputElement.value !== value) {
+        } else if (!options?.ignoreCase && inputElement.value !== value) {
           break
         }
       }
@@ -98,7 +98,7 @@ export function waitForInputToNotHaveValueAndNotBeEmpty (inputSelector: string, 
   }
 }
 
-export function waitForInputToNotBeEmpty (inputSelector: string) {
+export function waitForInputToNotBeEmpty (inputSelector: string): Promise<void> {
   return async () => {
     const inputElement: HTMLInputElement = document.querySelector(
       inputSelector
@@ -113,7 +113,7 @@ export function waitForInputToNotBeEmpty (inputSelector: string) {
   }
 }
 
-export function waitForElementToGetClicked (elementSelector: string) {
+export function waitForElementToGetClicked (elementSelector: string): Promise<void> {
   return async () => {
     const element = document.querySelector(
       elementSelector
@@ -128,7 +128,7 @@ export function waitForElementToGetClicked (elementSelector: string) {
   }
 }
 
-export function waitForElementsInnerHtmlToBe (elementSelector: string, value: string) {
+export function waitForElementsInnerHtmlToBe (elementSelector: string, value: string): Promise<void> {
   return async () => {
     while (true) {
       const element = document.querySelector(
@@ -143,7 +143,7 @@ export function waitForElementsInnerHtmlToBe (elementSelector: string, value: st
   }
 }
 
-export function waitInMs (timeInMs: number) {
+export function waitInMs (timeInMs: number): Promise<void> {
   return async () => {
     if (!config) {
       const res = await fetch('/rest/admin/application-configuration')
@@ -156,7 +156,7 @@ export function waitInMs (timeInMs: number) {
   }
 }
 
-export function waitForAngularRouteToBeVisited (route: string) {
+export function waitForAngularRouteToBeVisited (route: string): Promise<void> {
   return async () => {
     while (true) {
       if (window.location.hash.startsWith(`#/${route}`)) {
@@ -167,7 +167,7 @@ export function waitForAngularRouteToBeVisited (route: string) {
   }
 }
 
-export function waitForLogIn () {
+export function waitForLogIn (): Promise<void> {
   return async () => {
     while (true) {
       if (localStorage.getItem('token') !== null) {
@@ -178,7 +178,7 @@ export function waitForLogIn () {
   }
 }
 
-export function waitForAdminLogIn () {
+export function waitForAdminLogIn (): Promise<void> {
   return async () => {
     while (true) {
       let role = ''
@@ -198,7 +198,7 @@ export function waitForAdminLogIn () {
   }
 }
 
-export function waitForLogOut () {
+export function waitForLogOut (): Promise<void> {
   return async () => {
     while (true) {
       if (localStorage.getItem('token') === null) {
@@ -213,7 +213,7 @@ export function waitForLogOut () {
  * see https://stackoverflow.com/questions/7798748/find-out-whether-chrome-console-is-open/48287643#48287643
  * does detect when devtools are opened horizontally or vertically but not when undocked or open on page load
  */
-export function waitForDevTools () {
+export function waitForDevTools (): Promise<void> {
   const initialInnerHeight = window.innerHeight
   const initialInnerWidth = window.innerWidth
   return async () => {
@@ -226,7 +226,7 @@ export function waitForDevTools () {
   }
 }
 
-export function waitForSelectToHaveValue (selectSelector: string, value: string) {
+export function waitForSelectToHaveValue (selectSelector: string, value: string): Promise<void> {
   return async () => {
     const selectElement: HTMLSelectElement = document.querySelector(
       selectSelector
@@ -241,7 +241,7 @@ export function waitForSelectToHaveValue (selectSelector: string, value: string)
   }
 }
 
-export function waitForSelectToNotHaveValue (selectSelector: string, value: string) {
+export function waitForSelectToNotHaveValue (selectSelector: string, value: string): Promise<void> {
   return async () => {
     const selectElement: HTMLSelectElement = document.querySelector(
       selectSelector
@@ -256,7 +256,7 @@ export function waitForSelectToNotHaveValue (selectSelector: string, value: stri
   }
 }
 
-export function waitForRightUriQueryParamPair (key: string, value: string) {
+export function waitForRightUriQueryParamPair (key: string, value: string): Promise<void> {
   return async () => {
     while (true) {
       const encodedValue: string = encodeURIComponent(value).replace(/%3A/g, ':')
@@ -270,3 +270,4 @@ export function waitForRightUriQueryParamPair (key: string, value: string) {
     }
   }
 }
+
