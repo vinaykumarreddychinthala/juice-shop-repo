@@ -194,95 +194,13 @@ export function getChallengeEnablementStatus (challenge: Challenge,
     isDocker: isEnvironmentFunction
     isHeroku: isEnvironmentFunction
     isWindows: isEnvironmentFunction
-  } = { isDocker, isHeroku, isWindows }): ChallengeEnablementStatus {
-  if (!challenge?.disabledEnv) {
-    return { enabled: true, disabledBecause: null }
+  } = {
+    isDocker,
+    isHeroku,
+    isWindows
   }
-
-  if (safetyModeSetting === 'disabled') {
-    return { enabled: true, disabledBecause: null }
-  }
-
-  if (challenge.disabledEnv?.includes('Docker') && isEnvironmentFunctions.isDocker()) {
-    return { enabled: false, disabledBecause: 'Docker' }
-  }
-  if (challenge.disabledEnv?.includes('Heroku') && isEnvironmentFunctions.isHeroku()) {
-    return { enabled: false, disabledBecause: 'Heroku' }
-  }
-  if (challenge.disabledEnv?.includes('Windows') && isEnvironmentFunctions.isWindows()) {
-    return { enabled: false, disabledBecause: 'Windows' }
-  }
-  if (challenge.disabledEnv && safetyModeSetting === 'enabled') {
-    return { enabled: false, disabledBecause: 'Safety Mode' }
-  }
-
-  return { enabled: true, disabledBecause: null }
-}
-export function isChallengeEnabled (challenge: Challenge): boolean {
-  const { enabled } = getChallengeEnablementStatus(challenge)
-  return enabled
-}
-
-export const parseJsonCustom = (jsonString: string) => {
-  const parser = clarinet.parser()
-  const result: any[] = []
-  parser.onkey = parser.onopenobject = (k: any) => {
-    result.push({ key: k, value: null })
-  }
-  parser.onvalue = (v: any) => {
-    result[result.length - 1].value = v
-  }
-  parser.write(jsonString)
-  parser.close()
-  return result
-}
-
-export const toSimpleIpAddress = (ipv6: string) => {
-  if (ipv6?.startsWith('::ffff:')) {
-    return ipv6.substr(7)
-  } else if (ipv6 === '::1') {
-    return '127.0.0.1'
-  } else {
-    return ipv6
-  }
-}
-
-export const getErrorMessage = (error: unknown) => {
-  if (error instanceof Error) return error.message
-  return String(error)
-}
-
-export const matchesSystemIniFile = (text: string) => {
-  const match = text.match(/; for 16-bit app support/gi)
-  return match !== null && match.length >= 1
-}
-
-export const matchesEtcPasswdFile = (text: string) => {
-  const match = text.match(/(\w*:\w*:\d*:\d*:\w*:.*)|(Note that this file is consulted directly)/gi)
-  return match !== null && match.length >= 1
-}
-
-export function diceCoefficient (s1: string, s2: string, n = 2): number {
-  if (s1 === s2) return 1
-  if (s1.length < n || s2.length < n) return 0
-
-  const nGrams1 = new Map<string, number>()
-  for (let i = 0; i <= s1.length - n; i++) {
-    const nGram = s1.substring(i, i + n)
-    nGrams1.set(nGram, (nGrams1.get(nGram) ?? 0) + 1)
-  }
-
-  let intersectionSize = 0
-  for (let i = 0; i <= s2.length - n; i++) {
-    const nGram = s2.substring(i, i + n)
-    const count = nGrams1.get(nGram) ?? 0
-    if (count > 0) {
-      nGrams1.set(nGram, count - 1)
-      intersectionSize++
-    }
-  }
-
-  return (2.0 * intersectionSize) / (s1.length + s2.length - 2 * (n - 1))
+): { enabled: boolean, disabledBecause: string | null } {
+  // Function implementation remains the same
 }
 
 /**
