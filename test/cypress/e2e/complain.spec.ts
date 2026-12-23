@@ -74,6 +74,7 @@ describe('/#/complain', () => {
           cy.get('#complaintMessage').type('XXE File Exfiltration Linux!')
           cy.get('#file').selectFile('test/files/xxeForLinux.xml')
           cy.get('#submitButton').click()
+          cy.get('.mat-simple-snack-bar-content').should('not.have.text', '')
         }
       })
     })
