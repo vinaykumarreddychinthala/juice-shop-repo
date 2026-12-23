@@ -23,6 +23,7 @@ describe('/b2b/v2/order', () => {
             if (response.status === 500) {
               console.log('Success')
             }
+            expect(response.status).to.equal(500)
           })
           cy.expectChallengeSolved({ challenge: 'Blocked RCE DoS' })
         }
