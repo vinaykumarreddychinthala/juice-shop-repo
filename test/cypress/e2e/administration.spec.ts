@@ -19,6 +19,7 @@ describe('/#/administration', () => {
       cy.visit('/#/administration')
       cy.wait(1000)
       cy.get('.mat-mdc-cell.mat-column-remove > button').first().click()
+      cy.get('.mat-mdc-cell.mat-column-remove > button').should('not.exist')
       cy.expectChallengeSolved({ challenge: 'Five-Star Feedback' })
     })
   })
