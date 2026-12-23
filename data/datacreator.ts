@@ -34,7 +34,7 @@ import type { CreationAttributes } from 'sequelize'
 import { ordersCollection, reviewsCollection } from './mongodb'
 import { AllHtmlEntities as Entities } from 'html-entities'
 import * as datacache from './datacache'
-import * as security from '../lib/insecurity'
+import crypto from 'node:crypto'
 import { variableDependencies, domainDependencies, preconditionResults } from '../lib/startup/validatePreconditions'
 
 const entities = new Entities()
@@ -768,7 +768,7 @@ async function createOrders () {
       totalPrice: basket1Products[0].total + basket1Products[1].total,
       bonus: basket1Products[0].bonus + basket1Products[1].bonus,
       products: basket1Products,
-      eta: Math.floor((Math.random() * 5) + 1).toString(),
+      eta: (crypto.randomInt(5) + 1).toString(),
       delivered: false
     },
     {
