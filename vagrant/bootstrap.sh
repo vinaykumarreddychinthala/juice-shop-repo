@@ -27,3 +27,12 @@ docker run --restart=always -d -p 3000:3000 --name juice-shop bkimminich/juice-s
 # Enable proxy modules in apache and restart
 a2enmod proxy_http
 systemctl restart apache2.service
+
+# Ensure HTTPS is enforced by redirecting HTTP to HTTPS
+echo "RewriteEngine On" | sudo tee -a /etc/apache2/sites-available/000-default.conf
+echo "RewriteCond %{HTTPS} off" | sudo tee -a /etc/apache2/sites-available/000-default.conf
+echo "RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]" | sudo tee -a /etc/apache2/sites-available/000-default.conf
+
+# Enable the rewrite module and restart apache
+a2enmod rewrite
+systemctl restart apache2.service
