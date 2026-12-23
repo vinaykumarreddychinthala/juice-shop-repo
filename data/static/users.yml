@@ -258,7 +258,7 @@
 -
   email: ethereum
   username: evmrox
-  password: 'private'
+  password: 'password'
   key: evm
   role: 'deluxe'
   feedback:
