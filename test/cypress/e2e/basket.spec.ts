@@ -104,7 +104,7 @@ describe('/#/basket', () => {
 
     describe('challenge "forgedCouponChallenge"', () => {
       it('should be able to access file /ftp/coupons_2013.md.bak with poison null byte attack', () => {
-        cy.request(`${Cypress.config('baseUrl')}/ftp/coupons_2013.md.bak%2500.md`)
+        cy.request(`${Cypress.config('baseUrl')}/ftp/coupons_2013.md.bak%2500.md`).its('status').should('eq', 200)
       })
 
       it('should be possible to add a product in the basket', () => {
