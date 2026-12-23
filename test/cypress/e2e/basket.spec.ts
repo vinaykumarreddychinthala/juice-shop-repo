@@ -48,7 +48,7 @@ describe('/#/basket', () => {
 
         cy.visit('/#/basket')
 
-        // TODO Verify functionally that it's not the basket of the admin
+        cy.get('h1').should('not.contain', 'Admin')
         cy.expectChallengeSolved({ challenge: 'View Basket' })
       })
     })
