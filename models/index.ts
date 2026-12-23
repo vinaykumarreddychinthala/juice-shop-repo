@@ -28,7 +28,7 @@ import { UserModelInit } from './user'
 import { WalletModelInit } from './wallet'
 import { Sequelize, Transaction } from 'sequelize'
 
-let sequelize = createSequelize()
+const sequelize = createSequelize()
 
 function createSequelize (options?: { inMemory?: boolean }) {
   return new Sequelize('database', 'username', 'password', {
@@ -77,3 +77,4 @@ function setSequelize (seq: Sequelize) {
 initModels(sequelize)
 
 export { sequelize, createSequelize, initModels, setSequelize }
+
