@@ -1,6 +1,6 @@
 -
   email: admin
-  password: 'admin123'
+  password: ${ADMIN_PASSWORD}
   key: admin
   role: 'admin'
   securityQuestion:
@@ -28,7 +28,7 @@
       expYear: 2086
 -
   email: jim
-  password: 'ncc-1701'
+  password: ${JIM_PASSWORD}
   key: jim
   role: 'customer'
   walletBalance: 100
@@ -60,7 +60,7 @@
       expYear: 2099
 -
   email: bender
-  password: 'OhG0dPlease1nsertLiquor!'
+  password: ${BENDER_PASSWORD}
   key: bender
   role: 'customer'
   securityQuestion:
@@ -85,7 +85,7 @@
 -
   email: bjoern.kimminich@gmail.com
   username: bkimminich
-  password: 'bW9jLmxpYW1nQGhjaW5pbW1pay5ucmVvamI='
+  password: ${BKOERN_PASSWORD}
   customDomain: true
   key: bjoernGoogle
   role: 'admin'
@@ -104,7 +104,7 @@
       expYear: 2092
 -
   email: ciso
-  password: 'mDLx?94T~1CfVfZMzw@sJ9f?s3L6lbMqE70FfI8^54jbNikY5fymx7c!YbJb'
+  password: ${CISO_PASSWORD}
   key: ciso
   role: 'deluxe'
   securityQuestion:
@@ -112,7 +112,7 @@
     answer: 'Brd?j8sEMziOvvBf§Be?jFZ77H?hgm'
 -
   email: support
-  password: 'J6aVjTgOpRs@?5l!Zkq2AYnCE@RF$P'
+  password: ${SUPPORT_PASSWORD}
   key: support
   role: 'admin'
   securityQuestion:
@@ -120,103 +120,10 @@
     answer: 'SC OLEA SRL' # http://www.olea.com.ro/
 -
   email: morty
-  password: 'focusOnScienceMorty!focusOnScience'
+  password: ${MORTY_PASSWORD}
   key: morty
   role: 'customer'
   walletBalance: 100
-  securityQuestion:
-    id: 7
-    answer: '5N0wb41L' # http://rickandmorty.wikia.com/wiki/Snuffles
--
-  email: mc.safesearch
-  password: 'Mr. N00dles'
-  key: rapper
-  role: 'customer'
-  walletBalance: 13337
-  securityQuestion:
-    id: 8
-    answer: 'I even shared my pizza bagels with you!'
--
-  email: J12934
-  password: '0Y8rMnww$*9VFYE§59-!Fg1L6t&6lB'
-  key: jannik
-  role: 'admin'
-  securityQuestion:
-    id: 1
-    answer: 'azjTLprq2im6p86RbFrA41L'
--
-  email: wurstbrot
-  username: wurstbrot
-  password: 'EinBelegtesBrotMitSchinkenSCHINKEN!'
-  totpSecret: IFTXE3SPOEYVURT2MRYGI52TKJ4HC3KH
-  key: timo
-  role: 'admin'
-  securityQuestion:
-    id: 1
-    answer: 'NZMJLjEinU7TFElDIYW8'
--
-  email: amy
-  password: 'K1f.....................'
-  key: amy
-  role: 'customer'
-  walletBalance: 48
-  securityQuestion:
-    id: 8
-    answer: 'Dr. Dr. Dr. Dr. Zoidberg'
--
-  email: bjoern
-  password: 'monkey summer birthday are all bad passwords but work just fine in a long passphrase'
-  key: bjoern
-  profileImage: '12.png'
-  role: 'admin'
-  isAdmin: true
-  securityQuestion:
-    id: 9
-    answer: 'West-2082' # http://www.alte-postleitzahlen.de/uetersen
--
-  email: bjoern@owasp.org
-  password: 'kitten lesser pooch karate buffoon indoors'
-  customDomain: true
-  key: bjoernOwasp
-  role: 'deluxe'
-  profileImage: '13.jpg'
-  securityQuestion:
-    id: 7
-    answer: 'Zaya' # https://www.youtube.com/watch?v=Lu0-kDdtVf4
--
-  email: chris.pike
-  password: 'uss enterprise'
-  key: chris
-  role: 'customer'
-  deletedFlag: true
-  securityQuestion:
-    id: 1
-    answer: 'greenwood'
--
-  email: accountant
-  password: 'i am an awesome accountant'
-  key: accountant
-  role: 'accounting'
-  lastLoginIp: '123.456.789'
-  securityQuestion:
-    id: 7
-    answer: 'sdAffsdfrefrbgreq3423'
--
-  email: uvogin
-  password: 'muda-muda > ora-ora' # https://www.youtube.com/watch?v=vnJv8IoLMwc
-  key: uvogin
-  role: 'customer'
-  walletBalance: 100
-  securityQuestion:
-    id: 12
-    answer: 'Silence of the Lambs' # https://www.imdb.com/title/tt0102926/
--
-  email: demo
-  password: 'demo'
-  customDomain: true
-  key: test
-  role: 'customer'
-  walletBalance: 200
   securityQuestion:
     id: 10
     answer: 'ACME Inc.'
@@ -236,19 +143,19 @@
 -
   email: john
   username: j0hNny
-  password: 'y&x5Z#f6W532Z4445#Ae2HkwZVyDb7&oCUaDzFU'
+  password: ${JOHN_PASSWORD}
   key: john
   role: 'customer'
 -
   email: emma
   username: E=ma²
-  password: 'y&x5Z#f6W532ZUf$q3DsdgfgfgxxUsvoCUaDzFU'
+  password: ${EMMA_PASSWORD}
   key: emma
   role: 'customer'
 -
   email: stan
   username: SmilinStan
-  password: 'ship coffin krypt cross estate supply insurance asbestos souvenir'
+  password: ${STAN_PASSWORD}
   key: stan
   profileImage: '20.jpg'
   role: 'deluxe'
@@ -258,7 +165,7 @@
 -
   email: ethereum
   username: evmrox
-  password: 'private'
+  password: ${ETHEREUM_PASSWORD}
   key: evm
   role: 'deluxe'
   feedback:
@@ -269,12 +176,12 @@
     answer: "Used Emporium"
 -
   email: testing
-  password: 'IamUsedForTesting'
+  password: ${TESTING_PASSWORD}
   key: LetUsTest
   role: 'admin'
 -
   email: cloud-admin
-  password: 'DVKH3gn7G$2Rk!f5Tz@9Lm&Qp4Wx#Yj8Bc0Ns6Ue1Io7Ah2Sd4Fg6Hj8Kl0Zx3Cv5Bn7Mq9Wr1Et3Yu5Ip'
+  password: ${CLOUD_ADMIN_PASSWORD}
   key: cloudAdmin
   role: 'admin'
   profileImage: 'default.svg'
@@ -283,7 +190,7 @@
     answer: 'xK9#mP2$vL5nQ8wR3jF6hT0yB7cA4dG1eU'
 -
   email: basil
-  password: 'my little nest of vipers'
+  password: ${BASIL_PASSWORD}
   key: basil
   role: 'customer'
   walletBalance: 2
@@ -293,7 +200,7 @@
 -
   email: passkey-user
   username: passkey-user
-  password: 'FeuLJY3w9zXsGas9HeDNK2aDYARxc42HaKinEyZnqLcdqi8E'
+  password: ${PASSKEY_USER_PASSWORD}
   key: passkeyUser
   role: 'customer'
   passkeys:
@@ -302,3 +209,4 @@
       publicKey: pQECAyYgASFYICdISWKC7Mr6wsaotwAhPSmkI9VYOdwpZ2Jkz91Z3QvLIlgg6xFosS504iKBgaI71rqsqEG8220VzwcE9H786P2Z3QY
       transports: internal
       aaguid: fbfc3007-154e-4ecc-8c0b-6e020557d7bd
+
