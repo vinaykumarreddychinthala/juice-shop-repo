@@ -42,6 +42,7 @@ describe('/#/login', () => {
           cy.get('#email').type(`bender@${appDomain}'--`)
           cy.get('#password').type('a')
           cy.get('#loginButton').click()
+          cy.url().should('include', '/search')
         }
       )
       cy.expectChallengeSolved({ challenge: 'Login Bender' })
