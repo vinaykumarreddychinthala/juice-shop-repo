@@ -111,6 +111,7 @@ describe('/#/register', () => {
         if (response.status === 201) {
           console.log('Success')
         }
+        expect(response.status).toBe(201)
       })
       cy.expectChallengeSolved({ challenge: 'Empty User Registration' })
     })
