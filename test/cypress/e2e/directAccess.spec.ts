@@ -47,7 +47,7 @@ describe('/', () => {
     it('should be able to access the blueprint file', () => {
       cy.task<string>('GetBlueprint').then((foundBlueprint: string) => {
         // cy.visit requires a text/html response and this is an STL file hence cy.request has been used
-        cy.request(`/assets/public/images/products/${foundBlueprint}`)
+        cy.request(`/assets/public/images/products/${foundBlueprint}`).its('status').should('eq', 200)
       })
       cy.expectChallengeSolved({ challenge: 'Retrieve Blueprint' })
     })
@@ -58,7 +58,7 @@ describe('/', () => {
       // cy.visit requires a text/html response and this is an image hence cy.request has been used
       cy.request(
         '/assets/public/images/uploads/%E1%93%9A%E1%98%8F%E1%97%A2-%23zatschi-%23whoneedsfourlegs-1572600969477.jpg'
-      )
+      ).its('status').should('eq', 200)
       cy.expectChallengeSolved({ challenge: 'Missing Encoding' })
     })
   })
@@ -66,7 +66,7 @@ describe('/', () => {
   describe('challenge "securityPolicyChallenge"', () => {
     it('should be able to access the security.txt file', () => {
       // cy.visit requires a text/html response and this is an image hence cy.request has been used
-      cy.request('/.well-known/security.txt')
+      cy.request('/.well-known/security.txt').its('status').should('eq', 200)
       cy.expectChallengeSolved({ challenge: 'Security Policy' })
     })
   })
