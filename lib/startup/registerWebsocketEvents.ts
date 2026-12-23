@@ -42,7 +42,8 @@ const registerWebsocketEvents = (server: any) => {
     })
 
     socket.on('verifySvgInjectionChallenge', (data: any) => {
-      challengeUtils.solveIf(challenges.svgInjectionChallenge, () => { return data?.match(/.*\.\.\/\.\.\/\.\.[\w/-]*?\/redirect\?to=https?:\/\/cataas.com\/cat.*/) && security.isRedirectAllowed(data) })
+      const regex = /.*\.\.\/\.\.\/\.\.[\w/-]*?\/redirect\?to=https?:\/\/cataas.com\/cat.*/
+      challengeUtils.solveIf(challenges.svgInjectionChallenge, () => { return data?.match(regex) && security.isRedirectAllowed(data) })
     })
 
     socket.on('verifyCloseNotificationsChallenge', (data: any) => {
@@ -52,3 +53,4 @@ const registerWebsocketEvents = (server: any) => {
 }
 
 export default registerWebsocketEvents
+
