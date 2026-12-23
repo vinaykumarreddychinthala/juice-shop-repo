@@ -56,7 +56,7 @@ export class Web3SandboxComponent implements OnInit, AfterViewInit, OnDestroy {
 
 
   ngOnInit (): void {
-    this.handleAuth()
+    void this.handleAuth()
     window.ethereum.on('chainChanged', this.handleChainChanged.bind(this))
   }
 
