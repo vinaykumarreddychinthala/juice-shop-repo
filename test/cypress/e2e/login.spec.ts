@@ -184,6 +184,7 @@ describe('/#/login', () => {
         }
       )
       cy.expectChallengeSolved({ challenge: 'Exposed Credentials' })
+      cy.url().should('include', '/#/search')
     })
   })
 })
