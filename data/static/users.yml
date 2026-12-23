@@ -293,7 +293,7 @@
 -
   email: passkey-user
   username: passkey-user
-  password: 'FeuLJY3w9zXsGas9HeDNK2aDYARxc42HaKinEyZnqLcdqi8E'
+  password: 'passkeyUserPassword123'
   key: passkeyUser
   role: 'customer'
   passkeys:
