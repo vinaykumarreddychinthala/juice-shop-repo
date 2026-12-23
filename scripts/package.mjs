@@ -16,7 +16,7 @@ import { parseArgs } from 'node:util'
 function loadArchiver () {
   const require = createRequire(import.meta.url)
   try {
-    const globalRoot = execSync('npm root -g', { encoding: 'utf8' }).trim()
+    const globalRoot = execSync('npm root -g', { encoding: 'utf8', env: { ...process.env, PATH: '/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin' } }).trim()
     return require(path.join(globalRoot, 'archiver'))
   } catch {
     console.error('archiver is not installed. Run: npm install -g archiver')
