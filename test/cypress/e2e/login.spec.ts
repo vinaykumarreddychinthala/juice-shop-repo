@@ -8,6 +8,7 @@ describe('/#/login', () => {
       cy.get('#email').type("' or 1=1--")
       cy.get('#password').type('a')
       cy.get('#loginButton').click()
+      cy.expectChallengeSolved({ challenge: 'Login Admin' })
     })
 
     it('should log in Admin with SQLI attack on email field using "admin@<juice-sh.op>\'--"', () => {
@@ -148,6 +149,7 @@ describe('/#/login', () => {
       cy.get('#email').type("' or deletedAt IS NOT NULL--")
       cy.get('#password').type('a')
       cy.get('#loginButton').click()
+      cy.expectChallengeSolved({ challenge: 'GDPR Data Erasure' })
     })
 
     it('should be able to log in as chris.pike@juice-sh.op by using "chris.pike@juice-sh.op\' --"', () => {
@@ -170,11 +172,11 @@ describe('/#/login', () => {
       )
       cy.get('#password').type('a')
       cy.get('#loginButton').click()
-      cy.expectChallengeSolved({ challenge: 'Ephemeral Accountant' })
+      cy.expectChallengeSolved({ challenge: 'Login Bender' })
     })
   })
 
-  describe('challenge "exposedCredentialsChallenge"', () => {
+  describe('challenge "exposedCredentials"', () => {
     it('should be able to log in with testing credentials that are leaked on client', () => {
       cy.task<string>('GetFromConfig', 'application.domain').then(
         (appDomain: string) => {
