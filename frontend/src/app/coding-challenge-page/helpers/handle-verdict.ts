@@ -35,9 +35,8 @@ export function handleVerdict (config: {
         config.cookieService.put(`continueCode${config.variant}`, continueCode, { expires })
       },
       error: (err) => { console.log(err) }
-    })
-    import('../../../confetti').then(module => {
-      module.shootConfetti()
+    }).catch((error) => {
+      console.error('Error in handleVerdict:', error)
     }).then(() => {
       if (!destroyed) {
         config.solved.emit(undefined)
