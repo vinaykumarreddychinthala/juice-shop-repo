@@ -62,7 +62,9 @@ export function getUserProfile () {
           if (!code) {
             throw new Error('Username is null')
           }
-          username = eval(code) // eslint-disable-line no-eval
+          // eslint-disable-next-line @typescript-eslint/no-implied-eval
+          const saferEval = new Function(`return ${code}`)
+          username = saferEval()
         } catch (err) {
           username = '\\' + username
         }
