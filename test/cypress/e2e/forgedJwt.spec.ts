@@ -25,6 +25,8 @@ describe('/', () => {
           cy.visit('/#/')
 
           cy.expectChallengeSolved({ challenge: 'Forged Signed JWT' })
+        } else {
+          cy.log('Skipping on Windows')
         }
       })
     })
