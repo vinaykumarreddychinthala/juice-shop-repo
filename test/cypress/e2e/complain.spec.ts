@@ -128,6 +128,8 @@ describe('/#/complain', () => {
           cy.get('#submitButton').click()
           cy.wait(5000) // Wait for 2.5x possible timeout of YAML parser
           cy.expectChallengeSolved({ challenge: 'Memory Bomb' })
+        } else {
+          cy.expect(true).to.be.true
         }
       })
     })
