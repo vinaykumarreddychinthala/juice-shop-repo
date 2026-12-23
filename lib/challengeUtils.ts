@@ -115,7 +115,9 @@ export const solveFindIt = async function (key: ChallengeKey, isRestore: boolean
   if (!isRestore) {
     accuracy.storeFindItVerdict(solvedChallenge.key, true)
     accuracy.calculateFindItAccuracy(solvedChallenge.key)
-    await antiCheat.calculateFindItCheatScore(solvedChallenge)
+    await antiCheat.calculateFindItCheatScore(solvedChallenge).catch((error: unknown) => {
+      logger.error('Calculate Find It Cheat Score failed: ' + colors.red(utils.getErrorMessage(error)))
+    })
     sendCodingChallengeNotification({ key, codingChallengeStatus: 1 })
   }
 }
@@ -127,7 +129,10 @@ export const solveFixIt = async function (key: ChallengeKey, isRestore: boolean 
   if (!isRestore) {
     accuracy.storeFixItVerdict(solvedChallenge.key, true)
     accuracy.calculateFixItAccuracy(solvedChallenge.key)
-    await antiCheat.calculateFixItCheatScore(solvedChallenge)
+    await antiCheat.calculateFixItCheatScore(solvedChallenge).catch((error: unknown) => {
+      logger.error('Calculate Fix It Cheat Score failed: ' + colors.red(utils.getErrorMessage(error)))
+    })
     sendCodingChallengeNotification({ key, codingChallengeStatus: 2 })
   }
 }
+
