@@ -143,3 +143,4 @@ describe('/rest/products/search', () => {
     })
   })
 })
+
