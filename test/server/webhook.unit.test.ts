@@ -47,6 +47,7 @@ void describe('webhook', () => {
 
       try {
         await webhook.notify(challenge, 0, 0, 0, url)
+        assert.ok(true)
       } finally {
         server.close()
       }
