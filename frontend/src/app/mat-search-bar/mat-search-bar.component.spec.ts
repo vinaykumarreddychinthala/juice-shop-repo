@@ -28,10 +28,10 @@ describe('MatSearchBarComponent', () => {
     })
 
     it('should focus input on opening the search', () => {
-        vi.spyOn(component.onOpen, 'emit')
+        vi.spyOn(component.openSearch, 'emit')
         component.open()
         expect(component.searchVisible).toBe(true)
-        expect(component.onOpen.emit).toHaveBeenCalled()
+        expect(component.openSearch.emit).toHaveBeenCalled()
         fixture.detectChanges()
         expect(document.activeElement).toBe(component.inputElement().nativeElement)
     })
@@ -104,13 +104,13 @@ describe('MatSearchBarComponent', () => {
     })
 
     it('should clear value on closing the search', () => {
-        vi.spyOn(component.onClose, 'emit')
+        vi.spyOn(component.closeSearch, 'emit')
         component.value = 'test'
         component.searchVisible = true
         component.close()
         expect(component.searchVisible).toBe(false)
         expect(component.value).toBe('')
-        expect(component.onClose.emit).toHaveBeenCalled()
+        expect(component.closeSearch.emit).toHaveBeenCalled()
     })
 
     it('should write a value and notify the registered change callback', () => {
@@ -133,14 +133,14 @@ describe('MatSearchBarComponent', () => {
     })
 
     it('should not close the search when set to be always open', () => {
-        vi.spyOn(component.onClose, 'emit')
+        vi.spyOn(component.closeSearch, 'emit')
         fixture.componentRef.setInput('alwaysOpen', true)
         component.searchVisible = true
         component.value = 'test'
         component.close()
         expect(component.searchVisible).toBe(true)
         expect(component.value).toBe('')
-        expect(component.onClose.emit).toHaveBeenCalled()
+        expect(component.closeSearch.emit).toHaveBeenCalled()
     })
 
     it('should open search by default when set to be always open', () => {
@@ -151,31 +151,31 @@ describe('MatSearchBarComponent', () => {
     })
 
     it('should hide search on blur when value is empty', () => {
-        vi.spyOn(component.onBlur, 'emit')
+        vi.spyOn(component.blurSearch, 'emit')
         component.searchVisible = true
         component.onBlurring('')
-        expect(component.onBlur.emit).toHaveBeenCalledWith('')
+        expect(component.blurSearch.emit).toHaveBeenCalledWith('')
         expect(component.searchVisible).toBe(false)
     })
 
     it('should keep search visible on blur if set to be always open', () => {
-        vi.spyOn(component.onBlur, 'emit')
+        vi.spyOn(component.blurSearch, 'emit')
         fixture.componentRef.setInput('alwaysOpen', true)
         component.searchVisible = true
         component.onBlurring('')
-        expect(component.onBlur.emit).toHaveBeenCalledWith('')
+        expect(component.blurSearch.emit).toHaveBeenCalledWith('')
         expect(component.searchVisible).toBe(true)
     })
 
     it('should emit provided value when enterring', () => {
-        vi.spyOn(component.onEnter, 'emit')
+        vi.spyOn(component.enterSearch, 'emit')
         component.onEnterring('query')
-        expect(component.onEnter.emit).toHaveBeenCalledWith('query')
+        expect(component.enterSearch.emit).toHaveBeenCalledWith('query')
     })
 
     it('should emit provided value when focussing', () => {
-        vi.spyOn(component.onFocus, 'emit')
+        vi.spyOn(component.focusSearch, 'emit')
         component.onFocussing('query')
-        expect(component.onFocus.emit).toHaveBeenCalledWith('query')
+        expect(component.focusSearch.emit).toHaveBeenCalledWith('query')
     })
 })
