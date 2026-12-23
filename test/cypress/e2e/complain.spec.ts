@@ -95,6 +95,7 @@ describe('/#/complain', () => {
           cy.get('#file').selectFile('test/files/xxeDevRandom.xml')
           cy.get('#submitButton').click()
           cy.wait(5000) // Wait for 2.5x timeout of XML parser
+          cy.get('.mat-simple-snack-bar-content').should('not.be.empty')
         }
       })
     })
@@ -106,6 +107,7 @@ describe('/#/complain', () => {
           cy.get('#file').selectFile('test/files/xxeQuadraticBlowup.xml')
           cy.get('#submitButton').click()
           cy.wait(5000) // Wait for 2.5x timeout of XML parser
+          cy.get('.mat-simple-snack-bar-content').should('not.be.empty')
         }
       })
     })
