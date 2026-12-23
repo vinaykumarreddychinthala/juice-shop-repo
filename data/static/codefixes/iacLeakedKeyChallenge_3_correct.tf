@@ -125,6 +125,12 @@ resource "aws_lb" "juice_shop" {
   security_groups    = [aws_security_group.alb.id]
   subnets            = aws_subnet.public[*].id
 
+  access_logs {
+    bucket  = aws_s3_bucket.lb_logs.bucket
+    prefix  = "alb"
+    enabled = true
+  }
+
   tags = {
     Project     = var.project_name
     Environment = var.environment
