@@ -141,6 +141,7 @@ describe('/#/basket', () => {
         cy.task<string>('GenerateCoupon', 90).then((coupon: string) => {
           cy.get('#coupon').type(coupon)
           cy.get('#applyCouponButton').click()
+          cy.get('.fa-check-circle').should('be.visible')
         })
       })
 
