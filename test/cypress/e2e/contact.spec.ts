@@ -140,6 +140,7 @@ describe('/#/contact', () => {
             }
           }
         )
+        expect(response.status).to.equal(200)
         if (response.status === 200) {
           const responseJson = await response.json()
           console.log(responseJson)
@@ -167,6 +168,7 @@ describe('/#/contact', () => {
               })
             }
           )
+          expect(response.status).to.equal(201)
           if (response.status === 201) {
             console.log('Success')
           }
