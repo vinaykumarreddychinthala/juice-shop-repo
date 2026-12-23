@@ -109,6 +109,7 @@ describe('/#/login', () => {
           cy.get('#loginButton').click()
         }
       )
+      cy.get('.fa-user').should('be.visible')
       cy.expectChallengeSolved({ challenge: 'Leaked Access Logs' })
     })
   })
