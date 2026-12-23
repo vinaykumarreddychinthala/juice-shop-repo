@@ -23,7 +23,7 @@ describe('/rest/products/reviews', () => {
           })
           cy.expectChallengeSolved({ challenge: 'NoSQL DoS' })
         }
-      })
+      }).should('not.throw');
     })
   })
 
@@ -44,7 +44,7 @@ describe('/rest/products/reviews', () => {
           })
           cy.expectChallengeSolved({ challenge: 'NoSQL Exfiltration' })
         }
-      })
+      }).should('not.throw');
     })
   })
 
@@ -66,7 +66,7 @@ describe('/rest/products/reviews', () => {
             message: 'NoSQL Injection!'
           })
         })
-      })
+      }).should('not.throw');
       cy.expectChallengeSolved({ challenge: 'NoSQL Manipulation' })
     })
   })
@@ -110,7 +110,7 @@ describe('/rest/products/reviews', () => {
             console.log('Success')
           }
         }
-      })
+      }).should('not.throw');
       cy.expectChallengeSolved({ challenge: 'Forged Review' })
     })
   })
@@ -159,7 +159,7 @@ describe('/rest/products/reviews', () => {
             sendPostRequest(reviewId)
           ])
         }
-      })
+      }).should('not.throw');
       cy.expectChallengeSolved({ challenge: 'Multiple Likes' })
     })
   })
