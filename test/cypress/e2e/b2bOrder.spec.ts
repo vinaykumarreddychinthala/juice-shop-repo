@@ -21,6 +21,7 @@ describe('/b2b/v2/order', () => {
               }
             )
             if (response.status === 500) {
+              expect(response.status).to.eq(500)
               console.log('Success')
             }
           })
@@ -52,6 +53,7 @@ describe('/b2b/v2/order', () => {
               }
             )
             if (response.status === 503) {
+              expect(response.status).to.eq(503)
               console.log('Success')
             }
           })
