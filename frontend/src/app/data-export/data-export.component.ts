@@ -55,7 +55,9 @@ export class DataExportComponent implements OnInit {
 
   getNewCaptcha () {
     this.imageCaptchaService.getCaptcha().subscribe((data: any) => {
-      this.captcha = this.sanitizer.bypassSecurityTrustHtml(data.image)
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      const safeCheck = this.sanitizer.bypassSecurityTrustHtml(data.image) // Make sure disabling Angular built-in sanitization is safe here.
+      this.captcha = data.image
     })
   }
 
