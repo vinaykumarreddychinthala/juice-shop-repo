@@ -19,7 +19,7 @@ describe('/', () => {
       // cy.visit requires a text/html response and this is an image hence cy.request has been used
       cy.request(
         '/this/page/is/hidden/behind/an/incredibly/high/paywall/that/could/only/be/unlocked/by/sending/1btc/to/us'
-      )
+      ).its('status').should('eq', 200)
       cy.expectChallengeSolved({ challenge: 'Premium Paywall' })
     })
   })
@@ -38,7 +38,7 @@ describe('/', () => {
   describe('challenge "extraLanguage"', () => {
     it('should be able to access the Klingon translation file', () => {
       // cy.visit requires a text/html response and this is an image hence cy.request has been used
-      cy.request('/assets/i18n/tlh_AA.json')
+      cy.request('/assets/i18n/tlh_AA.json').its('status').should('eq', 200)
       cy.expectChallengeSolved({ challenge: 'Extra Language' })
     })
   })
