@@ -64,6 +64,9 @@ describe('/#/complain', () => {
           cy.get('#complaintMessage').type('XXE File Exfiltration Windows!')
           cy.get('#file').selectFile('test/files/xxeForWindows.xml')
           cy.get('#submitButton').click()
+        } else {
+          cy.log('Skipping Windows XXE test in Docker')
+          expect(true).to.be.true
         }
       })
     })
@@ -74,6 +77,9 @@ describe('/#/complain', () => {
           cy.get('#complaintMessage').type('XXE File Exfiltration Linux!')
           cy.get('#file').selectFile('test/files/xxeForLinux.xml')
           cy.get('#submitButton').click()
+        } else {
+          cy.log('Skipping Linux XXE test in Docker')
+          expect(true).to.be.true
         }
       })
     })
