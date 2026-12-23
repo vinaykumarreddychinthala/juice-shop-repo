@@ -21,11 +21,12 @@ describe('/#/complain', () => {
         const data = new FormData()
         data.append('file', blob, 'invalidSizeForClient.pdf')
 
-        await fetch(`${Cypress.config('baseUrl')}/file-upload`, {
+        const res = await fetch(`${Cypress.config('baseUrl')}/file-upload`, {
           method: 'POST',
           cache: 'no-cache',
           body: data
         })
+        expect(res.status).to.equal(204)
       })
       cy.expectChallengeSolved({ challenge: 'Upload Size' })
     })
@@ -38,11 +39,12 @@ describe('/#/complain', () => {
         const blob = new Blob(['test'], { type: 'application/x-msdownload' })
         data.append('file', blob, 'invalidTypeForClient.exe')
 
-        await fetch(`${Cypress.config('baseUrl')}/file-upload`, {
+        const res = await fetch(`${Cypress.config('baseUrl')}/file-upload`, {
           method: 'POST',
           cache: 'no-cache',
           body: data
         })
+        expect(res.status).to.equal(204)
       })
       cy.expectChallengeSolved({ challenge: 'Upload Type' })
     })
