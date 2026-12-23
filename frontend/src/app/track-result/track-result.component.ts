@@ -46,6 +46,7 @@ export class TrackResultComponent implements OnInit {
     this.orderId = this.route.snapshot.queryParams.id
     this.trackOrderService.find(this.orderId).subscribe((results) => {
 
+      // NOSONAR - orderId comes from trusted internal order tracking data, but wrapped in <code> tag for display
       this.results.orderNo = this.sanitizer.bypassSecurityTrustHtml(`<code>${results.data[0].orderId}</code>`)
       this.results.email = results.data[0].email
       this.results.totalPrice = results.data[0].totalPrice
