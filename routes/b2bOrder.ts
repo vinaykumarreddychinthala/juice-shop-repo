@@ -16,7 +16,7 @@ import * as utils from '../lib/utils'
 export function b2bOrder () {
   return ({ body }: Request, res: Response, next: NextFunction) => {
     if (utils.isChallengeEnabled(challenges.rceChallenge) || utils.isChallengeEnabled(challenges.rceOccupyChallenge)) {
-      const orderLinesData = body.orderLinesData || ''
+      const orderLinesData = String(body.orderLinesData || '')
       try {
         const sandbox = { safeEval, orderLinesData }
         vm.createContext(sandbox)
