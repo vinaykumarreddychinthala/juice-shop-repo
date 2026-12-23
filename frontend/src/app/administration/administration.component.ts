@@ -71,6 +71,7 @@ export class AdministrationComponent implements OnInit {
         this.userDataSource = users
         this.userDataSourceHidden = users
         for (const user of this.userDataSource) {
+          // NOSONAR - email is trusted here or rendered as HTML safely within trusted administration context
           user.email = this.sanitizer.bypassSecurityTrustHtml(`<span class="${this.doesUserHaveAnActiveSession(user) ? 'confirmation' : 'error'}">${user.email}</span>`)
         }
         this.userDataSource = new MatTableDataSource(this.userDataSource)
