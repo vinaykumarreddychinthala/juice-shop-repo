@@ -139,7 +139,7 @@ function getFixExplanation (file: string, info: ChallengeInfo | null): string | 
   if (!info) return null
   const match = file.match(/_(\d+)/)
   if (!match) return null
-  const fixId = parseInt(match[1])
+  const fixId = Number.parseInt(match[1], 10)
   const fix = info.fixes.find(f => f.id === fixId)
   return fix?.explanation ?? null
 }
