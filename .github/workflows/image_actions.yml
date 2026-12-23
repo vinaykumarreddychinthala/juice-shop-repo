@@ -30,7 +30,7 @@ jobs:
         uses: actions/checkout@v6
       - name: Compress Images
         id: calibre
-        uses: calibreapp/image-actions@main
+        uses: calibreapp/image-actions@61fb97e2b7d27eefca887a0db1aa9c60e34b9d00 #v4.1.0
         with:
           githubToken: ${{ secrets.GITHUB_TOKEN }}
           ignorePaths: '**/3d_keychain.jpg,**/favorite-hiking-place.png,**/5.png'
