@@ -17,30 +17,34 @@ export async function registerVerify (req: Request, res: Response) {
     return
   }
 
-  const verification = await verifyRegistrationResponse({
-    response: attestation,
-    expectedChallenge: decoded.challenge,
-    expectedOrigin: origin,
-    expectedRPID: rpID,
-    requireUserVerification: false,
-    supportedAlgorithmIDs
-  })
-  if (!verification.verified || !verification.registrationInfo) {
-    res.status(400).json({ error: 'not verified' })
-    return
+  try {
+    const verification = await verifyRegistrationResponse({
+      response: attestation,
+      expectedChallenge: decoded.challenge,
+      expectedOrigin: origin,
+      expectedRPID: rpID,
+      requireUserVerification: false,
+      supportedAlgorithmIDs
+    })
+    if (!verification.verified || !verification.registrationInfo) {
+      res.status(400).json({ error: 'not verified' })
+      return
+    }
+
+    const { credential, aaguid } = verification.registrationInfo
+    const credentialID = credential.id
+    const publicKey = isoBase64URL.fromBuffer(credential.publicKey)
+    const transports = (attestation.response?.transports ?? []).join(',')
+
+    const existing = await PasskeyModel.findOne({ where: { credentialID } })
+    if (existing) {
+      await existing.destroy()
+    }
+
+    await PasskeyModel.create({ UserId: user.id, credentialID, publicKey, counter: credential.counter, transports, aaguid })
+
+    res.json({ verified: true })
+  } catch (error) {
+    res.status(500).json({ error: 'internal server error' })
   }
-
-  const { credential, aaguid } = verification.registrationInfo
-  const credentialID = credential.id
-  const publicKey = isoBase64URL.fromBuffer(credential.publicKey)
-  const transports = (attestation.response?.transports ?? []).join(',')
-
-  const existing = await PasskeyModel.findOne({ where: { credentialID } })
-  if (existing) {
-    await existing.destroy()
-  }
-
-  await PasskeyModel.create({ UserId: user.id, credentialID, publicKey, counter: credential.counter, transports, aaguid })
-
-  res.json({ verified: true })
 }
