@@ -26,7 +26,7 @@ export function performRedirect () {
 function isUnintendedRedirect (toUrl: string) {
   let unintended = true
   for (const allowedUrl of security.redirectAllowlist) {
-    unintended = unintended && !toUrl.startsWith(allowedUrl)
+    unintended = unintended && toUrl !== allowedUrl
   }
   return unintended
 }
