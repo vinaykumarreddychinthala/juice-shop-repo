@@ -9,6 +9,7 @@ describe('/', () => {
       })
       cy.visit('/')
       cy.expectChallengeSolved({ challenge: 'Unsigned JWT' })
+      cy.get('.fa-user').should('be.visible')
     })
   })
 
