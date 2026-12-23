@@ -21,7 +21,7 @@
 
     <div class="search-area">
       <div id="product-search-fixture"></div>
-      <app-mat-search-bar #searchControl id="searchQuery" (onEnter)="search(searchControl.value)"
+      <app-mat-search-bar #searchControl id="searchQuery" (enterEvent)="search(searchControl.value)"
       aria-label="Click to search"></app-mat-search-bar>
     </div>
 

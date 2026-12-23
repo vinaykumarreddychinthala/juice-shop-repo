@@ -32,11 +32,11 @@ export class MatSearchBarComponent extends AbstractControlValueAccessor
 
   readonly placeholder = input('')
   readonly alwaysOpen = input(false)
-  readonly onBlur = output<string>()
-  readonly onClose = output<void>()
-  readonly onEnter = output<string>()
-  readonly onFocus = output<string>()
-  readonly onOpen = output<void>()
+  readonly blurEvent = output<string>()
+  readonly closeEvent = output<void>()
+  readonly enterEvent = output<string>()
+  readonly focusEvent = output<string>()
+  readonly openEvent = output<void>()
 
   searchVisible = false
   private pendingFocus = false
@@ -65,27 +65,27 @@ export class MatSearchBarComponent extends AbstractControlValueAccessor
     }
     this.value = ''
     this.updateChanges()
-    this.onClose.emit()
+    this.closeEvent.emit('close')
   }
 
   public open (): void {
     this.searchVisible = true
     this.pendingFocus = true
-    this.onOpen.emit()
+    this.openEvent.emit('open')
   }
 
   onBlurring (searchValue: string) {
     if (!searchValue && !this.alwaysOpen()) {
       this.searchVisible = false
     }
-    this.onBlur.emit(searchValue)
+    this.blurEvent.emit(searchValue)
   }
 
   onEnterring (searchValue: string) {
-    this.onEnter.emit(searchValue)
+    this.enterEvent.emit(searchValue)
   }
 
   onFocussing (searchValue: string) {
-    this.onFocus.emit(searchValue)
+    this.focusEvent.emit(searchValue)
   }
 }
