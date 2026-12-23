@@ -39,7 +39,7 @@ jobs:
           npm run bundle-visualizer
 
       - name: "Install Playwright for screenshot"
-        run: npm install --no-save --package-lock=false playwright
+        run: npm install --no-save --package-lock=false playwright@1.49.1
 
       - name: "Take screenshot of bundle report"
         run: |
