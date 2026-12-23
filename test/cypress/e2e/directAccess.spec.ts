@@ -19,7 +19,7 @@ describe('/', () => {
       // cy.visit requires a text/html response and this is an image hence cy.request has been used
       cy.request(
         '/this/page/is/hidden/behind/an/incredibly/high/paywall/that/could/only/be/unlocked/by/sending/1btc/to/us'
-      )
+      ).its('status').should('eq', 200)
       cy.expectChallengeSolved({ challenge: 'Premium Paywall' })
     })
   })
@@ -38,7 +38,7 @@ describe('/', () => {
   describe('challenge "extraLanguage"', () => {
     it('should be able to access the Klingon translation file', () => {
       // cy.visit requires a text/html response and this is an image hence cy.request has been used
-      cy.request('/assets/i18n/tlh_AA.json')
+      cy.request('/assets/i18n/tlh_AA.json').its('status').should('eq', 200)
       cy.expectChallengeSolved({ challenge: 'Extra Language' })
     })
   })
@@ -47,7 +47,7 @@ describe('/', () => {
     it('should be able to access the blueprint file', () => {
       cy.task<string>('GetBlueprint').then((foundBlueprint: string) => {
         // cy.visit requires a text/html response and this is an STL file hence cy.request has been used
-        cy.request(`/assets/public/images/products/${foundBlueprint}`)
+        cy.request(`/assets/public/images/products/${foundBlueprint}`).its('status').should('eq', 200)
       })
       cy.expectChallengeSolved({ challenge: 'Retrieve Blueprint' })
     })
@@ -58,7 +58,7 @@ describe('/', () => {
       // cy.visit requires a text/html response and this is an image hence cy.request has been used
       cy.request(
         '/assets/public/images/uploads/%E1%93%9A%E1%98%8F%E1%97%A2-%23zatschi-%23whoneedsfourlegs-1572600969477.jpg'
-      )
+      ).its('status').should('eq', 200)
       cy.expectChallengeSolved({ challenge: 'Missing Encoding' })
     })
   })
@@ -66,7 +66,7 @@ describe('/', () => {
   describe('challenge "securityPolicyChallenge"', () => {
     it('should be able to access the security.txt file', () => {
       // cy.visit requires a text/html response and this is an image hence cy.request has been used
-      cy.request('/.well-known/security.txt')
+      cy.request('/.well-known/security.txt').its('status').should('eq', 200)
       cy.expectChallengeSolved({ challenge: 'Security Policy' })
     })
   })
@@ -74,7 +74,7 @@ describe('/', () => {
   describe('challenge "emailLeakChallenge"', () => {
     it('should be able to request the callback on /rest/user/whoami', () => {
       // cy.visit requires a text/html response and this is a text/javascript hence cy.request has been used
-      cy.request('/rest/user/whoami?callback=func')
+      cy.request('/rest/user/whoami?callback=func').its('status').should('eq', 200)
       cy.expectChallengeSolved({ challenge: 'Email Leak' })
     })
   })
@@ -83,7 +83,7 @@ describe('/', () => {
     it("should be able to access today's access log file", () => {
       // cy.visit requires a text/html response hence cy.request has been used
       cy.task<Date>('toISO8601').then((date: Date) => {
-        cy.request(`/support/logs/access.log.${date.toString()}`)
+        cy.request(`/support/logs/access.log.${date.toString()}`).its('status').should('eq', 200)
       })
       cy.expectChallengeSolved({ challenge: 'Access Log' })
     })
@@ -91,7 +91,7 @@ describe('/', () => {
 
   describe('challenge "misplacedIacFiles"', () => {
     it('should be able to access infrastructure files via directory listing', () => {
-      cy.request('/infrastructure/Dockerfile')
+      cy.request('/infrastructure/Dockerfile').its('status').should('eq', 200)
       cy.expectChallengeSolved({ challenge: 'Misplaced IaC Files' })
     })
   })
