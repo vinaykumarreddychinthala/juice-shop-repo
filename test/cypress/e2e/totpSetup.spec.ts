@@ -10,6 +10,10 @@ describe('/#/basket', () => {
 
     it('should show an success message for 2fa enabled accounts', () => {
       cy.visit('/#/privacy-security/two-factor-authentication')
+      cy.get('.mat-snack-bar-container').should(
+        'contain',
+        'Two-Factor Authentication has been removed.'
+      )
     })
   })
 
