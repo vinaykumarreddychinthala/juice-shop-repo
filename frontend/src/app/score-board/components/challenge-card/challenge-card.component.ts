@@ -37,6 +37,10 @@ export class ChallengeCardComponent {
   startHackingInstructorFor: (challengeName: string) => Promise<void> = async () => {}
 
   constructor () {
+    this.initializeAsyncOperations()
+  }
+
+  initializeAsyncOperations (): void {
     void import('../../../../hacking-instructor').then(({ hasInstructions, startHackingInstructorFor }) => {
       this.hasInstructions = hasInstructions
       this.startHackingInstructorFor = startHackingInstructorFor
