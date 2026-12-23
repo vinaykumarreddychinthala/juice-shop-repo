@@ -49,6 +49,7 @@ describe('/#/basket', () => {
         cy.visit('/#/basket')
 
         // TODO Verify functionally that it's not the basket of the admin
+        cy.get('.mat-row').should('exist')
         cy.expectChallengeSolved({ challenge: 'View Basket' })
       })
     })
