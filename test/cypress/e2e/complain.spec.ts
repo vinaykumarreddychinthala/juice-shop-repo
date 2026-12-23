@@ -38,11 +38,12 @@ describe('/#/complain', () => {
         const blob = new Blob(['test'], { type: 'application/x-msdownload' })
         data.append('file', blob, 'invalidTypeForClient.exe')
 
-        await fetch(`${Cypress.config('baseUrl')}/file-upload`, {
+        const response = await fetch(`${Cypress.config('baseUrl')}/file-upload`, {
           method: 'POST',
           cache: 'no-cache',
           body: data
         })
+        expect(response.status).to.equal(200)
       })
       cy.expectChallengeSolved({ challenge: 'Upload Type' })
     })
