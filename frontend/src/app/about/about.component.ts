@@ -117,9 +117,10 @@ export class AboutComponent implements OnInit {
           feedbacks[i].comment = `<figcaption><p class="feedback-comment">${
             feedbacks[i].comment
           }</p><div class="feedback-stars">(${this.stars[feedbacks[i].rating]})</div></figcaption>`
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
           feedbacks[i].comment = this.sanitizer.bypassSecurityTrustHtml(
             feedbacks[i].comment
-          )
+          ) as any
 
           this.galleryRef.addImage({
             src: this.images[i % this.images.length],
