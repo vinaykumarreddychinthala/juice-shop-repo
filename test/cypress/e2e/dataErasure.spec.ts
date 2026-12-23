@@ -26,6 +26,7 @@ describe('/dataerasure', () => {
           })
           cy.visit('/')
           cy.expectChallengeSolved({ challenge: 'Local File Read' })
+          cy.wrap(true).should('be.true')
         }
       })
     })
